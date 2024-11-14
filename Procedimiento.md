@@ -1,5 +1,3 @@
-
-# Procedimiento
 ## 1. Esquema de direccionamiento IPv6 e IPv4
 ![image](https://github.com/user-attachments/assets/4c9c543f-6f53-43e0-aa15-95479b4b572e)
 
