@@ -26,3 +26,53 @@ Desarrollar una red empresarial integrada con IPv4 e IPv6 en Cisco Packet Tracer
 2. Configurar servicios de red, como DHCP, DNS y HTTP, y aplicar métodos de migración como Dual Stack y Tunneling, asegurando la compatibilidad y seguridad de la red.
 3. Simular y evaluar la red en Cisco Packet Tracer, implementando VPN IPsec y validando el funcionamiento de las aplicaciones de monitoreo de activos.
 4. Documentar y presentar los resultados obtenidos, demostrando la funcionalidad de la red mediante un video explicativo.
+
+
+# Configuracion de red
+
+## Bogotá
+
+### Dispositivos Finales
+- **PC1, PC2, PC3, PC4**: Estaciones de trabajo conectadas a la red Intranet de Bogotá, cada una en una VLAN específica para segmentación de tráfico.
+- **Printer0, Printer1**: Impresoras de red accesibles para los usuarios en la Intranet de Bogotá.
+- **Tracker App**: Aplicación para la gestión y monitoreo de activos dentro de la red de Bogotá.
+
+### Dispositivos de Red
+- **Router R1_BOG**: Router principal que conecta la Intranet de Bogotá con el resto de la red y con la DMZ.
+- **SW1_Intranet, SW2_Intranet**: Switches de acceso para la distribución de conexión a los dispositivos finales en la Intranet de Bogotá.
+- **Multilayer Switch**: Switch de capa 3 utilizado para el enrutamiento interno entre VLANs en la Intranet de Bogotá.
+
+---
+
+## Madrid
+
+### Dispositivos Finales
+- **PC5, PC6, PC7, PC8**: Estaciones de trabajo conectadas a la Intranet de Madrid, cada una asignada a una VLAN específica para segmentación de tráfico.
+- **Printer2, Printer3**: Impresoras de red accesibles para los usuarios en la Intranet de Madrid.
+- **Tracker Dashboard**: Aplicación de monitoreo en tiempo real para el seguimiento de activos en la red de Madrid.
+
+### Dispositivos de Red
+- **Router R2_ESP**: Router principal que conecta la Intranet de Madrid con el resto de la red a través del ISP.
+- **Multilayer Switch**: Switch de capa 3 en la Intranet de Madrid que gestiona el enrutamiento interno entre VLANs y la conexión con el router R2_ESP.
+- **SW4_Intranet, SW5_Intranet**: Switches de acceso que conectan los dispositivos finales en la red de Madrid.
+
+---
+
+## ISP / Internet
+
+### Dispositivos de Red
+- **ISP_BOG, ISP_ESP, ISP_NET, ISP_FL**: Routers intermedios que facilitan la interconexión WAN entre las diferentes ubicaciones de la red. Utilizan protocolos de enrutamiento como EIGRP y OSPF para la gestión eficiente del tráfico.
+
+---
+
+## DMZ
+
+### Dispositivos de Red
+- **SW_DMZ**: Switch que conecta los servidores públicos de la DMZ con el router R1_BOG.
+
+### Servidores
+- **DNS Server**: Facilita la resolución de nombres para los dispositivos en la DMZ y la red pública.
+- **Web Server**: Servidor web accesible para usuarios externos.
+- **Tracker Server**: Servidor en la DMZ especializado en la gestión de activos para visibilidad pública.
+
+
