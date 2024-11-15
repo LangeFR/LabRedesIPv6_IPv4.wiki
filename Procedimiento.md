@@ -17,8 +17,11 @@ Se configuraron **trunks IEEE 802.1Q** para permitir la comunicación entre dife
   Configuración de puertos como **trunk** y asignación de VLANs permitidas:
 
 `Switch(config)#interface Fa0/1
+
 Switch(config-if)#switchport mode trunk
+
 Switch(config-if)#switchport trunk encapsulation dot1q
+
 Switch(config-if)#switchport trunk allowed vlan 10,20,30,99`
 
 
@@ -27,7 +30,9 @@ Se utilizó **Router-on-a-Stick** con subinterfaces configuradas en el router pa
 
 
 `Router(config)#interface FastEthernet0/1.10
+
 Router(config-subif)#encapsulation dot1Q 10
+
 Router(config-subif)#ipv6 address 2001:1200:A19:10::1/64`
 
 
