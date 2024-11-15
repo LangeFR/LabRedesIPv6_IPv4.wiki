@@ -98,7 +98,7 @@ Se definieron las siguientes VLANs para la red de Madrid:
 
 
 
-- DHCP
+### DHCP
 La configuración de DHCP se realizó de acuerdo a las VLANs definidas en la red. Se utilizaron subinterfaces en los routers para asignar direcciones IPv6 a los dispositivos en función de su VLAN.
 
 ### R1_BOG (Router en Bogotá)
