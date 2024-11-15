@@ -183,13 +183,13 @@ Aunque se intentó implementar el tunneling con RIPng para permitir la comunicac
 Debido a que las interfaces IPv6 no estaban configuradas adecuadamente en algunos routers, las rutas IPv6 no pudieron propagarse correctamente, lo que afectó la capacidad del túnel para transmitir información entre las dos redes. Este problema dejó sin efecto el intento de utilizar el tunneling como método de comunicación entre las redes de Bogotá y Madrid.
 
 ### Conclusiones
-Configuración Dual Stack:
+#### Configuración Dual Stack:
 La implementación de dual stack (que permite que una red soporte tanto IPv4 como IPv6 simultáneamente) fue exitosa. Esto permitió que los dispositivos de las redes de Bogotá y Madrid pudieran comunicarse utilizando ambos protocolos, lo que asegura la compatibilidad entre equipos antiguos que solo soportan IPv4 y dispositivos más modernos que utilizan IPv6.
-Protocolos de Enrutamiento:
+#### Protocolos de Enrutamiento:
 EIGRP para IPv6 y OSPFv2 fueron configurados correctamente en sus respectivas redes para gestionar la propagación de rutas internas y garantizar la conectividad entre los diferentes segmentos de la red, tanto dentro de Bogotá y Madrid como entre ambas ciudades.
 Problemas con el Tunneling:
 El túnel configurado para RIPng no funcionó correctamente debido a errores en la configuración de las interfaces IPv6 en los routers. Sin la configuración adecuada de IPv6, el túnel no pudo ser establecido, lo que impidió la comunicación de IPv6 a través de la red IPv4.
-Recomendaciones:
+#### Recomendaciones:
 Es importante verificar cuidadosamente las configuraciones de las interfaces IPv6 y realizar pruebas exhaustivas antes de implementar tecnologías como el tunneling.
 Antes de poner en producción una red con tecnologías de migración como Dual Stack y tunneling, es fundamental asegurarse de que todos los dispositivos y protocolos de enrutamiento estén configurados de manera adecuada y compatible.
 En resumen, el laboratorio demostró los desafíos y beneficios de implementar redes dual stack, así como la importancia de una configuración detallada y precisa cuando se trabaja con tecnologías de transición como el tunneling. Aunque la configuración inicial del tunneling no tuvo éxito debido a problemas en la configuración de IPv6, el laboratorio permitió obtener valiosas lecciones sobre la interoperabilidad de IPv4 e IPv6.
