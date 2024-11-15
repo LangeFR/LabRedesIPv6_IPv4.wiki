@@ -99,6 +99,24 @@ Se definieron las siguientes VLANs para la red de Madrid:
 
 
 - DHCP
+La configuración de DHCP se realizó de acuerdo a las VLANs definidas en la red. Se utilizaron subinterfaces en los routers para asignar direcciones IPv6 a los dispositivos en función de su VLAN.
+
+### R1_BOG (Router en Bogotá)
+Se configuraron las siguientes subinterfaces para cada VLAN:
+
+- **VLAN 10 (Guest)**: Subinterfaz 1.10
+- **VLAN 20 (Internal)**: Subinterfaz 1.20
+- **VLAN 30 (Server)**: Subinterfaz 1.30
+
+### R2_ESP (Router en Madrid)
+Se configuraron las siguientes subinterfaces para cada VLAN:
+
+- **VLAN 40 (Guest)**: Subinterfaz 0.40
+- **VLAN 50 (Internal)**: Subinterfaz 0.50
+- **VLAN 60 (Printer)**: Subinterfaz 0.60
+
+Cada dispositivo conectado a la respectiva VLAN recibe su dirección IPv6 automáticamente a través de DHCP, asignando las direcciones según el rango configurado para cada VLAN.
+
 - DNS
 - EIGRP
 - Dual stack
