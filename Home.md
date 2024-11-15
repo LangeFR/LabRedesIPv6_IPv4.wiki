@@ -163,3 +163,33 @@ Este comando habilita el soporte de ambas pilas de direcciones, **IPv4** e **IPv
 
 
 ### [Tunneling](https://github.com/LangeFR/LabRedesIPv6_IPv4/wiki/Procedimiento#6-tunneling-vpn-e-ipsec)
+
+####Tunneling con RIP:
+
+El tunneling es una técnica que permite que los paquetes de un protocolo, como IPv6, viajen a través de una red que solo soporta otro protocolo, como IPv4. En este laboratorio, se intentó utilizar RIPng (Routing Information Protocol para IPv6) sobre un túnel IPv6 sobre IPv4. El propósito era permitir que los paquetes IPv6 fueran encapsulados dentro de paquetes IPv4 para ser transmitidos a través de redes que no soportan IPv6 nativamente.
+
+El proceso de tunneling funciona creando una "túnel lógico" entre dos routers, a través del cual los paquetes IPv6 viajan encapsulados en paquetes IPv4. Esto es útil cuando se está en transición de IPv4 a IPv6 o cuando algunas partes de la red aún no soportan IPv6 de forma nativa.
+
+####Protocólos de Enrutamiento: EIGRP y OSPFv2
+
+#####EIGRP (Enhanced Interior Gateway Routing Protocol):
+EIGRP es un protocolo de enrutamiento avanzado que permite a los routers intercambiar información de enrutamiento dentro de una red. En este laboratorio, se configuró EIGRP para IPv6 en los routers de Bogotá y Madrid, permitiendo que las rutas IPv6 se compartieran de manera eficiente entre los dispositivos de ambas ciudades.
+OSPFv2 (Open Shortest Path First):
+OSPFv2 es un protocolo de enrutamiento utilizado para IPv4. Se utilizó en el laboratorio para la comunicación entre las redes de Bogotá y Madrid a través de los enlaces WAN. OSPFv2 permite que los routers mantengan tablas de enrutamiento actualizadas y encuentren la ruta más eficiente para enviar los paquetes.
+Problema con el Tunneling
+
+Aunque se intentó implementar el tunneling con RIPng para permitir la comunicación de IPv6 a través de una red IPv4, no funcionó correctamente. El motivo principal fue una configuración incorrecta de las interfaces IPv6 en los routers, lo que impidió que los paquetes IPv6 pudieran ser correctamente encapsulados dentro de los paquetes IPv4.
+
+Debido a que las interfaces IPv6 no estaban configuradas adecuadamente en algunos routers, las rutas IPv6 no pudieron propagarse correctamente, lo que afectó la capacidad del túnel para transmitir información entre las dos redes. Este problema dejó sin efecto el intento de utilizar el tunneling como método de comunicación entre las redes de Bogotá y Madrid.
+
+###Conclusiones
+Configuración Dual Stack:
+La implementación de dual stack (que permite que una red soporte tanto IPv4 como IPv6 simultáneamente) fue exitosa. Esto permitió que los dispositivos de las redes de Bogotá y Madrid pudieran comunicarse utilizando ambos protocolos, lo que asegura la compatibilidad entre equipos antiguos que solo soportan IPv4 y dispositivos más modernos que utilizan IPv6.
+Protocolos de Enrutamiento:
+EIGRP para IPv6 y OSPFv2 fueron configurados correctamente en sus respectivas redes para gestionar la propagación de rutas internas y garantizar la conectividad entre los diferentes segmentos de la red, tanto dentro de Bogotá y Madrid como entre ambas ciudades.
+Problemas con el Tunneling:
+El túnel configurado para RIPng no funcionó correctamente debido a errores en la configuración de las interfaces IPv6 en los routers. Sin la configuración adecuada de IPv6, el túnel no pudo ser establecido, lo que impidió la comunicación de IPv6 a través de la red IPv4.
+Recomendaciones:
+Es importante verificar cuidadosamente las configuraciones de las interfaces IPv6 y realizar pruebas exhaustivas antes de implementar tecnologías como el tunneling.
+Antes de poner en producción una red con tecnologías de migración como Dual Stack y tunneling, es fundamental asegurarse de que todos los dispositivos y protocolos de enrutamiento estén configurados de manera adecuada y compatible.
+En resumen, el laboratorio demostró los desafíos y beneficios de implementar redes dual stack, así como la importancia de una configuración detallada y precisa cuando se trabaja con tecnologías de transición como el tunneling. Aunque la configuración inicial del tunneling no tuvo éxito debido a problemas en la configuración de IPv6, el laboratorio permitió obtener valiosas lecciones sobre la interoperabilidad de IPv4 e IPv6.
