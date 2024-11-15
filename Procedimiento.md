@@ -50,4 +50,7 @@ Esto permitió la comunicación **intra-VLAN** e **inter-VLAN** .
 
 ## 8. Servicios Adicionales
 
+Durante el desarrollo del laboratorio, no fue necesario configurar o utilizar servicios adicionales más allá de los requeridos inicialmente. Todos los objetivos fueron alcanzados utilizando únicamente las funcionalidades especificadas en el diseño, como VLANs, DHCP, DNS y los protocolos de enrutamiento.
+
+
 ## 9. App
