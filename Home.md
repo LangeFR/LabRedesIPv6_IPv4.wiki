@@ -78,7 +78,7 @@ Desarrollar una red empresarial integrada con IPv4 e IPv6 en Cisco Packet Tracer
 ## Arquitecturas y servicios 
 ### Configuración de VLANs
 
-### Bogotá
+#### Bogotá
 Se definieron las siguientes VLANs para la red de Bogotá:
 
 - **VLAN 10 (Guest)**: Para los PCs 1 y 3
@@ -86,7 +86,7 @@ Se definieron las siguientes VLANs para la red de Bogotá:
 - **VLAN 30 (Server)**: Para las impresoras y el servidor
 - **VLAN 99 (Native)**: Para la VLAN nativa
 
-### Madrid
+#### Madrid
 Se definieron las siguientes VLANs para la red de Madrid:
 
 - **VLAN 40 (Guest)**: Para los PCs 5 y 8
@@ -101,14 +101,14 @@ Se definieron las siguientes VLANs para la red de Madrid:
 ### DHCP
 La configuración de DHCP se realizó de acuerdo a las VLANs definidas en la red. Se utilizaron subinterfaces en los routers para asignar direcciones IPv6 a los dispositivos en función de su VLAN.
 
-### R1_BOG (Router en Bogotá)
+#### R1_BOG (Router en Bogotá)
 Se configuraron las siguientes subinterfaces para cada VLAN:
 
 - **VLAN 10 (Guest)**: Subinterfaz 1.10
 - **VLAN 20 (Internal)**: Subinterfaz 1.20
 - **VLAN 30 (Server)**: Subinterfaz 1.30
 
-### R2_ESP (Router en Madrid)
+#### R2_ESP (Router en Madrid)
 Se configuraron las siguientes subinterfaces para cada VLAN:
 
 - **VLAN 40 (Guest)**: Subinterfaz 0.40
