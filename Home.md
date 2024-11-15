@@ -98,24 +98,41 @@ Se definieron las siguientes VLANs para la red de Madrid:
 
 
 
-### DHCP
-La configuración de DHCP se realizó de acuerdo a las VLANs definidas en la red. Se utilizaron subinterfaces en los routers para asignar direcciones IPv6 a los dispositivos en función de su VLAN.
+### Configuración de DHCP
 
-#### R1_BOG (Router en Bogotá)
-Se configuraron las siguientes subinterfaces para cada VLAN:
+#### 1. **Subinterfaces y Configuración de DHCP en el Router**
+La configuración de DHCP se realizó utilizando subinterfaces en los routers, permitiendo la asignación de direcciones IPv6 dinámicas según la VLAN a la que pertenece cada dispositivo. La configuración de DHCP se dividió en dos routers principales: **R1_BOG** para la red en Bogotá y **R2_ESP** para la red en Madrid.
 
-- **VLAN 10 (Guest)**: Subinterfaz 1.10
-- **VLAN 20 (Internal)**: Subinterfaz 1.20
-- **VLAN 30 (Server)**: Subinterfaz 1.30
+#### 2. **R1_BOG (Router en Bogotá)**
+En **R1_BOG**, se configuraron las subinterfaces para manejar las VLANs 10, 20 y 30, asignando un pool de direcciones DHCP específico para cada una de ellas. Cada subinterfaz se configuró de la siguiente manera:
 
-#### R2_ESP (Router en Madrid)
-Se configuraron las siguientes subinterfaces para cada VLAN:
+- **Subinterfaz 1.10 (VLAN 10 - Guest)**: Para dispositivos de invitado como **PC1** y **PC3**.
+- **Subinterfaz 1.20 (VLAN 20 - Internal)**: Para dispositivos internos como **PC2** y **PC4**.
+- **Subinterfaz 1.30 (VLAN 30 - Server)**: Para dispositivos relacionados con servidores y la impresora.
 
-- **VLAN 40 (Guest)**: Subinterfaz 0.40
-- **VLAN 50 (Internal)**: Subinterfaz 0.50
-- **VLAN 60 (Printer)**: Subinterfaz 0.60
+Para cada subinterfaz, se configuró un rango específico de direcciones IPv6, un **servidor DNS** y un **nombre de dominio** asociado a las VLANs.
 
-Cada dispositivo conectado a la respectiva VLAN recibe su dirección IPv6 automáticamente a través de DHCP, asignando las direcciones según el rango configurado para cada VLAN.
+#### 3. **R2_ESP (Router en Madrid)**
+En **R2_ESP**, se configuraron subinterfaces para manejar las VLANs 40, 50 y 60, que corresponden a las siguientes VLANs de la red de Madrid:
+
+- **Subinterfaz 0.40 (VLAN 40 - Guest)**: Para dispositivos de invitado como **PC5** y **PC8**.
+- **Subinterfaz 0.50 (VLAN 50 - Internal)**: Para dispositivos internos como **PC6** y **PC7**.
+- **Subinterfaz 0.60 (VLAN 60 - Printer)**: Para las impresoras.
+
+Cada subinterfaz en **R2_ESP** también tiene configurado un pool de DHCP para asignar automáticamente direcciones IPv6 a los dispositivos conectados a esa VLAN.
+
+#### 4. **Configuración del Pool de DHCPv6**
+Para cada una de las subinterfaces, se configuraron pools de **DHCPv6** en ambos routers. Cada pool tiene la siguiente configuración:
+
+- **Dirección de DNS**: Se configuró la dirección **2001:1200:C19::100** como servidor DNS para que los dispositivos puedan resolver nombres de dominio.
+- **Prefix y Lifetime**: Para cada pool, se definió un **prefix** de 64 bits, asignando direcciones IPv6 dentro del rango adecuado para cada VLAN. Además, se especificaron los tiempos de validez y preferencia (lifetime).
+
+#### 5. **Asignación de Direcciones IPv6 a los Dispositivos**
+Una vez configurado el servidor DHCP, los dispositivos conectados a cada VLAN reciben automáticamente su dirección IPv6. Cada dispositivo obtiene su dirección dentro del rango de direcciones especificado en el **pool de DHCPv6** correspondiente, y también se asigna el servidor DNS configurado.
+
+
+
+
 
 - DNS
 - EIGRP
