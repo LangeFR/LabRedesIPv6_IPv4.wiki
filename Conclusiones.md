@@ -15,3 +15,13 @@ A pesar de haber configurado correctamente los pools DHCPv6 con la opción del s
 - Este problema persistió incluso después de verificar el estado del servidor DNS y de que los pings numéricos al servidor fueran exitosos.  
 - La solución aún no está clara, pero podría estar relacionada con configuraciones específicas de los switches o con limitaciones en los clientes.
 
+
+
+# Conclusiones
+
+# Referencias
+
+[1] Juan Manuel Aranda Lopez King, "Basic configuration. Slides". Available: https://www.onenote.com/ [Accessed: 15-Oct-2024]
+
+[2] Cisco Networking Academy, "Networking Courses," [Online]. Available: https://www.netacad.com/courses/networking. [Accessed: 15-Oct-2024].
+
