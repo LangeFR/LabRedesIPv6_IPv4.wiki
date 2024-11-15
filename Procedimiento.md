@@ -7,5 +7,32 @@
 ## [3. Servicios de red requeridos](https://github.com/LangeFR/LabRedesIPv6_IPv4/wiki#configuracion-de-los-dispositivos-y-las-redes)
 
 
-### DHCP
+## 4. Configuracion ACL
+
+## 5. Protocolos Comunicación Intra e Inter VLANs
+
+Se configuraron **trunks IEEE 802.1Q** para permitir la comunicación entre diferentes VLANs. Los puertos entre switches y entre el router y los switches fueron configurados como **trunk** para transportar múltiples VLANs.
+
+- **Enlaces trunk en los switches**:  
+  Configuración de puertos como **trunk** y asignación de VLANs permitidas:
+
+`Switch(config)#interface Fa0/1
+Switch(config-if)#switchport mode trunk
+Switch(config-if)#switchport trunk encapsulation dot1q
+Switch(config-if)#switchport trunk allowed vlan 10,20,30,99`
+
+
+- **Enrutamiento Inter-VLAN**:  
+Se utilizó **Router-on-a-Stick** con subinterfaces configuradas en el router para cada VLAN:
+
+
+`Router(config)#interface FastEthernet0/1.10
+Router(config-subif)#encapsulation dot1Q 10
+Router(config-subif)#ipv6 address 2001:1200:A19:10::1/64`
+
+
+- **Protocolo de Enrutamiento**:  
+Se configuró **OSPFv3** para la propagación de rutas IPv6 entre VLANs.
+
+Esto permitió la comunicación **intra-VLAN** e **inter-VLAN** .
 
