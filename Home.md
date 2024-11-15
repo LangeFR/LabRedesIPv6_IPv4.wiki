@@ -133,6 +133,14 @@ Una vez configurado el servidor DHCP, los dispositivos conectados a cada VLAN re
 
 ### DNS
 
+### Resumen de la Configuración del Servidor DNS
+
+La configuración del servidor DNS en la red se realizó para permitir la resolución de nombres de dominio, específicamente para el acceso a los servidores web a través de un nombre de dominio personalizado. El servidor DNS gestiona las consultas de nombres de dominio de los dispositivos en ambas intranets de Bogotá y España, resolviendo los nombres de dominio a las direcciones IP correspondientes de los servidores web.
+
+En el servidor DNS, se configuró el dominio con el nombre `jms.net`, asegurando que tanto los usuarios de Bogotá como de España pudieran acceder al servidor web utilizando este nombre de dominio. El servidor DNS fue configurado para responder las consultas de nombres de dominio realizadas por los dispositivos dentro de la red interna, proporcionando la dirección IP correcta del servidor web.
+
+Sin embargo, el servidor DHCP no logró comunicar correctamente los dispositivos con el servidor DNS, ya que, a pesar de que el servidor DHCP brinda las direcciones IP a los dispositivos, no estaba brindándoles la dirección del DNS, por lo que los dispositivos de ambas intranets no podían acceder a la página 'jms.nwt' por ninguno de los puertos especificados en las ACLs. El servidor DNS también fue configurado para garantizar que las solicitudes de resolución de nombres se dirigieran a los servidores correspondientes, lo que facilita la comunicación entre los usuarios y los servidores web de cada intranet. La configuración completa de este servicio se puede verificar en los archivos `.txt` de configuración de los routers y servidores.
+
 ### EIGRP
 
 
