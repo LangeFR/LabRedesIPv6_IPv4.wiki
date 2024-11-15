@@ -41,3 +41,5 @@ Se configuró **OSPFv3** para la propagación de rutas IPv6 entre VLANs.
 
 Esto permitió la comunicación **intra-VLAN** e **inter-VLAN** .
 
+
+**-----------------------------------------------------------------------EIGRP-------------------------------------------------------------------**
