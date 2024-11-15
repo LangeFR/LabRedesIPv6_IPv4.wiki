@@ -71,3 +71,35 @@ Desarrollar una red empresarial integrada con IPv4 e IPv6 en Cisco Packet Tracer
 - **Web_Server**: Servidor web público alojado en la DMZ para proporcionar contenido accesible desde redes externas.
 - **DNS Server**: Servidor DNS configurado para resolver nombres de dominio en la red.
 - **Tracker Replay**: Servidor adicional en la DMZ que apoya en las operaciones de monitorización y administración de datos de seguimiento.
+
+
+# Configuracion de los Dispositivos y las Redes
+
+## Arquitecturas y servicios 
+### Configuración de VLANs
+
+### Bogotá
+Se definieron las siguientes VLANs para la red de Bogotá:
+
+- **VLAN 10 (Guest)**: Para los PCs 1 y 3
+- **VLAN 20 (Internal)**: Para los PCs 2 y 4
+- **VLAN 30 (Server)**: Para las impresoras y el servidor
+- **VLAN 99 (Native)**: Para la VLAN nativa
+
+### Madrid
+Se definieron las siguientes VLANs para la red de Madrid:
+
+- **VLAN 40 (Guest)**: Para los PCs 5 y 8
+- **VLAN 50 (Internal)**: Para los PCs 6 y 7
+- **VLAN 60 (Printer)**: Para las impresoras
+- **VLAN 99 (Native)**: Para la VLAN nativa
+
+
+
+
+
+- DHCP
+- DNS
+- EIGRP
+- Dual stack
+- Tunneling 
