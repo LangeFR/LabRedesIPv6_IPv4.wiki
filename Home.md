@@ -131,10 +131,27 @@ Para cada una de las subinterfaces, se configuraron pools de **DHCPv6** en ambos
 Una vez configurado el servidor DHCP, los dispositivos conectados a cada VLAN reciben automáticamente su dirección IPv6. Cada dispositivo obtiene su dirección dentro del rango de direcciones especificado en el **pool de DHCPv6** correspondiente, y también se asigna el servidor DNS configurado.
 
 
+### DNS
+
+### EIGRP
+
+
+### Configuración de Dual Stack
+
+En la configuración de la red, se habilitó **dual stack**, permitiendo la coexistencia de **IPv4** e **IPv6** en los dispositivos y routers de la red. La configuración de **dual stack** asegura que tanto los dispositivos con direcciones **IPv4** como los que usan **IPv6** puedan comunicarse sin problemas dentro de la misma red. 
+
+#### Implementación en la Red
+
+- **R1_BOG** y **R2_ESP** configuraron subinterfaces para cada VLAN, asignando direcciones **IPv6** y permitiendo la conectividad tanto en **IPv4** como en **IPv6**.
+- En los dispositivos, se asignaron direcciones **IPv6** a través de **DHCPv6**, pero sin interferir con la configuración de **IPv4**.
+  
+#### Configuración en el Switch
+
+En el **multilayer switch** de Madrid y en el **switch DMZ**, se ejecutó el siguiente comando para garantizar que el switch pueda manejar **IPv4** e **IPv6** simultáneamente:
+`sdm prefer dual-ipv4-and-ipv6 default`
+
+Este comando habilita el soporte de ambas pilas de direcciones, **IPv4** e **IPv6**, asegurando que el tráfico de ambos protocolos pueda fluir sin problemas a través de la red, manteniendo una configuración eficiente para la transición entre ambos.
 
 
 
-- DNS
-- EIGRP
-- Dual stack
 - Tunneling 
